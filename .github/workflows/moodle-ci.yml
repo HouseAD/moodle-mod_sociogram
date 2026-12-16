@@ -103,6 +103,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpunit --fail-on-warning
 
+      - name: Pull Selenium image
+        if: ${{ !cancelled() }}
+        run: |
+          docker logout || true
+          for i in 1 2 3; do docker pull selenium/standalone-chrome:4 && break; sleep 20; done
+
       - name: Behat features
         id: behat
         if: ${{ !cancelled() }}
