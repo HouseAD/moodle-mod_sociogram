@@ -1,0 +1,516 @@
+/* Results. */
+.path-mod-sociogram .sociogram-badge {
+    font-weight: normal;
+    font-size: 0.85rem;
+}
+.path-mod-sociogram .sociogram-pairs {
+    columns: 2;
+    padding-left: 1.2rem;
+    margin-bottom: 0;
+}
+.path-mod-sociogram .sociogram-graph {
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    background: #fff;
+}
+.path-mod-sociogram .sociogram-svg .sociogram-node {
+    cursor: grab;
+}
+.path-mod-sociogram .sociogram-bars {
+    max-width: 760px;
+}
+.path-mod-sociogram .sociogram-bar-row {
+    display: grid;
+    grid-template-columns: 1fr 9rem 1fr;
+    align-items: center;
+    margin-bottom: 3px;
+}
+.path-mod-sociogram .sociogram-bars-posonly .sociogram-bar-row {
+    grid-template-columns: 9rem 1fr;
+}
+.path-mod-sociogram .sociogram-bar-name {
+    text-align: center;
+    font-size: 0.9rem;
+}
+.path-mod-sociogram .sociogram-bar-left {
+    display: flex;
+    justify-content: flex-end;
+}
+.path-mod-sociogram .sociogram-bar-pos,
+.path-mod-sociogram .sociogram-bar-neg {
+    height: 1.3rem;
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.3rem;
+    padding: 0 4px;
+    border-radius: 3px;
+    min-width: 0;
+}
+.path-mod-sociogram .sociogram-bar-pos {
+    background: #1565c0;
+}
+.path-mod-sociogram .sociogram-bar-neg {
+    background: #c62828;
+    text-align: right;
+}
+.path-mod-sociogram .sociogram-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    vertical-align: middle;
+}
+.path-mod-sociogram .sociogram-matrix-wrap {
+    overflow-x: auto;
+}
+.path-mod-sociogram .sociogram-matrix {
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+.path-mod-sociogram .sociogram-matrix th,
+.path-mod-sociogram .sociogram-matrix td {
+    border: 1px solid #ced4da;
+    padding: 2px 4px;
+    text-align: center;
+    min-width: 1.6rem;
+}
+.path-mod-sociogram .sociogram-matrix tbody th {
+    text-align: left;
+    white-space: nowrap;
+}
+.path-mod-sociogram .sociogram-matrix th.rot {
+    height: 7rem;
+    vertical-align: bottom;
+    white-space: nowrap;
+}
+.path-mod-sociogram .sociogram-matrix th.rot span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+.path-mod-sociogram .sociogram-matrix td.self {
+    background: #e9ecef;
+}
+.path-mod-sociogram .sociogram-matrix td.pos {
+    background: #bbdefb;
+    color: #0d47a1;
+    font-weight: bold;
+}
+.path-mod-sociogram .sociogram-matrix td.pos.mutual {
+    background: #1565c0;
+    color: #fff;
+}
+.path-mod-sociogram .sociogram-matrix td.neg {
+    background: #ffcdd2;
+    color: #b71c1c;
+    font-weight: bold;
+}
+.path-mod-sociogram .sociogram-matrix td.neg.mutual {
+    background: #c62828;
+    color: #fff;
+}
+.path-mod-sociogram .sociogram-matrix .tot {
+    background: #f8f9fa;
+}
+
+/* Seating plan. */
+.path-mod-sociogram .sociogram-seating-wrap {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+.path-mod-sociogram .sociogram-seating-side {
+    flex: 0 0 300px;
+}
+.path-mod-sociogram .sociogram-seating-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+}
+.path-mod-sociogram .sociogram-board {
+    text-align: center;
+    background: #37474f;
+    color: #fff;
+    border-radius: 4px;
+    padding: 4px;
+    font-size: 0.85rem;
+}
+.path-mod-sociogram .sociogram-room {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.path-mod-sociogram .sociogram-room.sociogram-room-side {
+    flex-direction: row;
+    align-items: stretch;
+}
+.path-mod-sociogram .sociogram-room-side .sociogram-grid {
+    flex: 1 1 auto;
+}
+.path-mod-sociogram .sociogram-room-side .sociogram-board {
+    flex: 0 0 28px;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 2px;
+}
+.path-mod-sociogram .sociogram-board-left .sociogram-board {
+    transform: rotate(180deg);
+}
+.path-mod-sociogram .sociogram-printinfo {
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+}
+.path-mod-sociogram .sociogram-printinfo .sociogram-printcol {
+    flex: 1 1 0;
+}
+.path-mod-sociogram .sociogram-printinfo ul {
+    margin: 0.2rem 0 0;
+    padding-left: 1rem;
+}
+.path-mod-sociogram .sociogram-grid {
+    display: grid;
+    gap: 4px;
+    min-width: var(--sociogram-minw, 0);
+}
+.path-mod-sociogram .sociogram-cell {
+    min-height: 18px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.path-mod-sociogram .sociogram-cell.seat {
+    min-height: 52px;
+    background: #d7ccc8;
+    border: 1px solid #a1887f;
+}
+.path-mod-sociogram .sociogram-cell.over {
+    outline: 3px dashed #1565c0;
+}
+.path-mod-sociogram .sociogram-grid.editing .sociogram-cell {
+    cursor: pointer;
+    min-height: 52px;
+    border: 1px dashed #b0bec5;
+}
+.path-mod-sociogram .sociogram-grid.editing .sociogram-cell.seat {
+    border: 1px solid #a1887f;
+}
+.path-mod-sociogram .sociogram-chip {
+    background: #fff;
+    border: 1px solid #90a4ae;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-size: 0.85rem;
+    cursor: grab;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    user-select: none;
+}
+.path-mod-sociogram .sociogram-chip .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.path-mod-sociogram .sociogram-chip.selected {
+    outline: 3px solid #f9a825;
+}
+.path-mod-sociogram .sociogram-chip.locked {
+    background: #fff8e1;
+    border-color: #f9a825;
+}
+.path-mod-sociogram .sociogram-chip .lockbtn {
+    border: 0;
+    background: none;
+    padding: 0;
+    font-size: 0.7rem;
+    opacity: 0.6;
+}
+.path-mod-sociogram .sociogram-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 48px;
+    padding: 8px;
+    border: 1px dashed #b0bec5;
+    border-radius: 4px;
+}
+
+/* Named page, so only the seating plan prints in landscape (plugin CSS is loaded on every Moodle page). */
+@page sociogramplan {
+    size: A4 landscape;
+    margin: 10mm;
+}
+@media print {
+    .path-mod-sociogram .sociogram-seating-side,
+    .path-mod-sociogram .sociogram-pool,
+    .path-mod-sociogram .tabtree,
+    .path-mod-sociogram .groupselector,
+    .path-mod-sociogram .singleselect,
+    .path-mod-sociogram .activity-header,
+    .path-mod-sociogram .secondary-navigation,
+    .path-mod-sociogram .btn-footer-popover,
+    .path-mod-sociogram .navbar,
+    .path-mod-sociogram .drawer,
+    .path-mod-sociogram .drawer-toggles,
+    .path-mod-sociogram #page-header,
+    .path-mod-sociogram #page-footer,
+    .path-mod-sociogram .page-context-header,
+    .path-mod-sociogram .breadcrumb {
+        display: none !important;
+    }
+    /* Let the plan use the full page width. */
+    .path-mod-sociogram #page,
+    .path-mod-sociogram #page-wrapper,
+    .path-mod-sociogram #topofscroll,
+    .path-mod-sociogram #region-main-box,
+    .path-mod-sociogram #region-main,
+    .path-mod-sociogram .main-inner,
+    .path-mod-sociogram .sociogram-seating-wrap,
+    .path-mod-sociogram .sociogram-seating-main {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        position: static !important;
+        height: auto !important;
+    }
+    /* On the body, so that no forced page break appears before the plan. */
+    body.path-mod-sociogram {
+        page: sociogramplan;
+    }
+    .path-mod-sociogram #user-notifications,
+    .path-mod-sociogram .alert {
+        display: none !important;
+    }
+    /* Only the board and the grid: everything else on the page is left out, so nothing spills onto a second page. */
+    .path-mod-sociogram [role="main"] > *:not(.sociogram-seating),
+    .path-mod-sociogram #page-footer,
+    .path-mod-sociogram footer,
+    .path-mod-sociogram #goto-top-link,
+    .path-mod-sociogram .stickyfooter,
+    .path-mod-sociogram #sociogram-saveform,
+    .path-mod-sociogram #sociogram-deleteform {
+        display: none !important;
+    }
+    html:has(.sociogram-seating),
+    body.path-mod-sociogram,
+    .path-mod-sociogram #page-wrapper,
+    .path-mod-sociogram #page,
+    .path-mod-sociogram .main-inner,
+    .path-mod-sociogram #topofscroll,
+    .path-mod-sociogram #region-main-box,
+    .path-mod-sociogram #region-main,
+    .path-mod-sociogram [role="main"] {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    .path-mod-sociogram .sociogram-seating,
+    .path-mod-sociogram .sociogram-seating-main {
+        break-after: avoid;
+        page-break-after: avoid;
+        break-inside: avoid;
+    }
+    .path-mod-sociogram .sociogram-grid {
+        min-width: 0 !important;
+        gap: 3px;
+        break-inside: avoid;
+    }
+    .path-mod-sociogram .sociogram-grid.editing .sociogram-cell:not(.seat) {
+        border: 0;
+    }
+    .path-mod-sociogram .sociogram-cell.seat,
+    .path-mod-sociogram .sociogram-grid.editing .sociogram-cell {
+        min-height: 40px;
+    }
+    .path-mod-sociogram .sociogram-cell.seat {
+        border: 1px solid #000;
+        background: none;
+        padding: 2px;
+    }
+    .path-mod-sociogram .sociogram-chip {
+        border: 0;
+        font-size: 10pt;
+        background: none;
+        padding: 0;
+        white-space: normal;
+    }
+    .path-mod-sociogram .sociogram-chip .name {
+        white-space: normal;
+        text-overflow: clip;
+        text-align: center;
+    }
+    .path-mod-sociogram .sociogram-chip .lockbtn {
+        display: none;
+    }
+    .path-mod-sociogram .sociogram-board {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+.path-mod-sociogram .sociogram-pick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 2.2em;
+}
+.path-mod-sociogram .sociogram-pickpop {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .12);
+}
+.path-mod-sociogram .sociogram-picklist {
+    max-height: 14em;
+    overflow-y: auto;
+}
+.path-mod-sociogram .sociogram-picklist label:hover {
+    background: #e7f1fb;
+}
+
+/* Profile pictures on the seating plan. */
+.path-mod-sociogram .sociogram-photo {
+    display: block;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    width: 44px;
+    height: 44px;
+}
+.path-mod-sociogram .sociogram-initials {
+    background: #cfd8dc;
+    color: #37474f;
+    font-weight: 600;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.path-mod-sociogram .sociogram-photo-s .sociogram-photo {
+    width: 28px;
+    height: 28px;
+}
+.path-mod-sociogram .sociogram-photo-l .sociogram-photo {
+    width: 64px;
+    height: 64px;
+}
+.path-mod-sociogram .sociogram-withphotos .sociogram-cell.seat .sociogram-chip {
+    flex-direction: column;
+    text-align: center;
+    padding: 4px;
+    width: 100%;
+}
+.path-mod-sociogram .sociogram-withphotos.sociogram-photo-s .sociogram-cell.seat .sociogram-chip {
+    flex-direction: row;
+    text-align: left;
+    gap: 4px;
+}
+.path-mod-sociogram .sociogram-pool .sociogram-photo {
+    width: 24px;
+    height: 24px;
+    font-size: 0.6rem;
+}
+@media print {
+    .path-mod-sociogram .sociogram-noprintphotos .sociogram-photo {
+        display: none !important;
+    }
+    .path-mod-sociogram .sociogram-photo {
+        width: 32px;
+        height: 32px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .path-mod-sociogram .sociogram-photo-s .sociogram-photo {
+        width: 22px;
+        height: 22px;
+    }
+    .path-mod-sociogram .sociogram-photo-l .sociogram-photo {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Opening and closing, progress. */
+.path-mod-sociogram .sociogram-accessstatus .badge {
+    font-size: 0.95rem;
+}
+.path-mod-sociogram .sociogram-progressbar {
+    height: 0.75rem;
+}
+.path-mod-sociogram .sociogram-minibar {
+    min-width: 8rem;
+    margin-bottom: 2px;
+}
+.path-mod-sociogram .sociogram-progresslist .list-group {
+    max-height: 32rem;
+    overflow-y: auto;
+}
+.path-mod-sociogram .sociogram-progresslist .sociogram-todo .card-header {
+    background: #fff8e1;
+}
+.path-mod-sociogram .sociogram-progresslist .sociogram-done .card-header {
+    background: #e8f5e9;
+}
+.path-mod-sociogram .sociogram-accesstable td {
+    vertical-align: middle;
+}
+/* Graph with a legend panel that stays in view. */
+.path-mod-sociogram .sociogram-graph-layout {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+.path-mod-sociogram .sociogram-legendpanel {
+    flex: 0 0 230px;
+    position: sticky;
+    top: 70px;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    padding: 0.5rem 0.75rem;
+    border-right: 1px solid #dee2e6;
+}
+.path-mod-sociogram .sociogram-graphwrap {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.path-mod-sociogram .sociogram-legenddot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.path-mod-sociogram .sociogram-legendnum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #78909c;
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+.path-mod-sociogram .sociogram-legendpanel legend {
+    float: none;
+}
+@media (max-width: 767.98px) {
+    .path-mod-sociogram .sociogram-graph-layout {
+        flex-direction: column;
+    }
+    .path-mod-sociogram .sociogram-legendpanel {
+        position: static;
+        flex-basis: auto;
+        max-height: none;
+        border-right: 0;
+        border-bottom: 1px solid #dee2e6;
+    }
+}
